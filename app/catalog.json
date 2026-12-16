@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "updated": "2026-12-17T00:00:00Z",
+  "updated": "2026-12-16T22:11:47Z",
   "tools": [
     {
       "id": "piecemaker",
@@ -653,5 +653,11 @@
       },
       "glyph": "<path d=\"M16 8v9M32 8v9M10 17h28v8a14 14 0 0 1-28 0zM24 39v6\"/>"
     }
-  ]
+  ],
+  "loadout": {
+    "version": "2.0.0",
+    "url": "https://github.com/mickeyperry/loadout/releases/download/v2.0.0/Loadout.exe",
+    "size": 679936,
+    "sha256": "3b128fae8ee06129264ae9e306863e0329089bf6679145b1db1578985f971465"
+  }
 }
