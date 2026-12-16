@@ -1,0 +1,657 @@
+{
+  "schema": 2,
+  "updated": "2026-12-17T00:00:00Z",
+  "tools": [
+    {
+      "id": "piecemaker",
+      "name": "Piece Maker",
+      "repo": "piece-maker",
+      "version": "1.4.1",
+      "package": {
+        "url": "https://github.com/mickeyperry/piece-maker/releases/download/v1.4.1/PieceMaker-1.4.1.zip",
+        "size": 123060,
+        "sha256": "3011fdece2ce93c4670bc744d7277a1b7a40805a90b99b45c645ade85e52bb54"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae",
+        "ps"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "PSD in. Animation-ready comp out.",
+      "description": "Takes a PSD apart in Photoshop and rebuilds it in After Effects as separate, animation-ready layers. Identical layers share one file, and text comes in live with a reference picture of the Photoshop look underneath.",
+      "features": [
+        "Every layer becomes its own trimmed PNG",
+        "Duplicate layers share one file",
+        "Live text + Photoshop reference",
+        "Your PSD is never touched"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > Piece Maker",
+        "Pick a PSD and hit Build"
+      ],
+      "needs": "After Effects 2022+ and Photoshop on the same PC",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "com.mickyp.psddisassembler"
+      },
+      "install": {
+        "type": "cep",
+        "source": "extension"
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M8 16h9a4.5 4.5 0 1 1 9 0h9v9a4.5 4.5 0 1 1 0 9v8h-9a4.5 4.5 0 1 0-9 0H8v-8a4.5 4.5 0 1 0 0-9z\"/>"
+    },
+    {
+      "id": "rendergever",
+      "name": "RenderGever",
+      "repo": "rendergever",
+      "version": "1.2.1",
+      "package": {
+        "url": "https://github.com/mickeyperry/rendergever/releases/download/v1.2.1/RenderGever.exe",
+        "size": 106496,
+        "sha256": "291836116870b759bdcf7f11d58b8643f2a50f49c0b674718433505cc2db6bf0"
+      },
+      "kind": "HOTKEY",
+      "app": "After Effects",
+      "apps": [
+        "ae",
+        "win"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Render in the background. Keep animating.",
+      "description": "Press a hotkey in After Effects and the Render Queue renders in the background while you keep working in the same project. It renders the queue exactly as you set it up: same format, template and output path. A small window shows the comp, the frame and the time left, with buttons for the output folder and the log.",
+      "features": [
+        "Renders the queue as it is, changes no render settings",
+        "Pick your own hotkey",
+        "Progress, time left, Stop and Open folder",
+        "Plain offline tool, uses Adobe's own background renderer"
+      ],
+      "howto": [
+        "Install, then set your hotkey in the window that opens",
+        "Set up the Render Queue in After Effects as usual",
+        "Press Ctrl+Alt+Shift+Q (or your own keys)"
+      ],
+      "needs": "After Effects with \"Allow Scripts to Write Files and Access Network\" turned on",
+      "detect": {
+        "type": "exe",
+        "installed": "%LOCALAPPDATA%\\Programs\\RenderGever\\RenderGever.exe"
+      },
+      "install": {
+        "args": "/install /quiet"
+      },
+      "uninstall": {
+        "type": "exe",
+        "path": "%LOCALAPPDATA%\\Programs\\RenderGever\\RenderGever.exe",
+        "args": "/uninstall /quiet"
+      },
+      "glyph": "<path d=\"M5 14h38M8 14v7a7 7 0 0 0 14 0v-7M26 14v7a7 7 0 0 0 14 0v-7\"/><rect x=\"9\" y=\"33\" width=\"30\" height=\"8\" rx=\"4\"/><path d=\"M14 37h12\"/>"
+    },
+    {
+      "id": "tiktalk",
+      "name": "TikTalk",
+      "repo": "TikTalk",
+      "version": "2.1.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/TikTalk/releases/download/v2.1.0/TikTalk-2.1.0.zip",
+        "size": 29312,
+        "sha256": "88bbec6cf2e701efc6917c5db31f370f93f68a1efd6fe9df3083c90317ed574c"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "TikTok-style captions in one click.",
+      "description": "Transcribes the voice-over in your comp on your own PC and makes animated, word-accurate caption layers. No cloud, no account, no per-minute fees.",
+      "features": [
+        "Timings snap to the waveform",
+        "Punch, pop-in, karaoke and more",
+        "Edit the transcript before you generate",
+        "Any font on your PC, with live preview"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > TikTalk",
+        "Download the engine once, then Transcribe"
+      ],
+      "needs": "After Effects. The panel downloads its engine on first use (about 250 MB)",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "com.mickeyperry.tiktalk"
+      },
+      "install": {
+        "type": "cep",
+        "keep": [
+          "bin"
+        ]
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M6 9h36v24H22l-9 8v-8H6z\"/><path d=\"M14 18h9M27 18h7M14 25h14\"/>"
+    },
+    {
+      "id": "whisper-captions",
+      "name": "Whisper Captions",
+      "repo": "whisper-captions",
+      "version": "1.1.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/whisper-captions/releases/download/v1.1.0/WhisperCaptions-1.1.0.zip",
+        "size": 22345,
+        "sha256": "c239b51c2ccdf23f91520b968bd3f1a8b83ee9fad5686d590f53015300f0232e"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Transcribe and caption, Hebrew included.",
+      "description": "Turns the audio in your comp into one caption layer with a keyframe per line. Runs on your own PC with faster-whisper, with full right-to-left support and a Hebrew-tuned model.",
+      "features": [
+        "One text layer, easy to restyle",
+        "Any language Whisper knows",
+        "Hebrew with right-to-left text",
+        "Audio never leaves your PC"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > Whisper Captions",
+        "Select the audio layer and press Transcribe"
+      ],
+      "needs": "After Effects 2022+ and Python or uv. Setup downloads Python packages",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "whisper-captions"
+      },
+      "install": {
+        "file": "install.bat",
+        "minutes": 60
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M8 20v8M15 13v22M22 17v14M29 9v30M36 16v16M43 21v6\"/>"
+    },
+    {
+      "id": "ezdepth",
+      "name": "EzDepth",
+      "repo": "ezdepth",
+      "version": "1.0.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/ezdepth/releases/download/v1.0.0/EzDepth-1.0.0.zip",
+        "size": 178316,
+        "sha256": "eb539808a3e2657b11c9b8673fdcef5f86b158f146fdf122b76ca4a926250d9d"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "A depth map of your comp in one click.",
+      "description": "Makes a depth map of the current frame, or the whole work area, with Depth Anything V2 on your own PC. It lands in the comp as a guide layer, ready for Camera Lens Blur and other depth effects.",
+      "features": [
+        "Current frame or full range",
+        "Near is white, as AE effects expect",
+        "Guide layer, never renders",
+        "Uses your NVIDIA card when there is one"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > EzDepth",
+        "Press Generate Depth"
+      ],
+      "needs": "After Effects 2022+ and Python or uv. A big download: about 3 GB with an NVIDIA card",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "EzDepth"
+      },
+      "install": {
+        "file": "install.bat",
+        "minutes": 90
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M24 6l18 9-18 9-18-9z\"/><path d=\"M6 24l18 9 18-9M6 33l18 9 18-9\"/>"
+    },
+    {
+      "id": "isaac3d",
+      "name": "Isaac3D",
+      "repo": "isaac3d",
+      "version": "0.2.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/isaac3d/releases/download/v0.2.0/Isaac3D-0.2.0.zip",
+        "size": 360460,
+        "sha256": "6cdbe04a3fa827a168e434a76da185083abc182866de2921024b8167f21f25ee"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Real 3D physics. Newton does flat, Isaac does depth.",
+      "description": "Rigid-body physics in real 3D. Pick layers or 3D models, set gravity and bounce with a live preview, then bake to Position and Rotation keyframes.",
+      "features": [
+        "Works with glb, obj and fbx model layers",
+        "Orbitable live preview",
+        "Blasts, walls and ramps",
+        "Bakes to plain keyframes, one undo"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > Isaac3D",
+        "Select layers, Refresh, then Bake"
+      ],
+      "needs": "After Effects 2020+. 3D model layers need 2025+",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "com.mickyp.isaac3d"
+      },
+      "install": {
+        "type": "cep"
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M24 5l17 9.500v19L24 43 7 33.500v-19z\"/><path d=\"M7 14.500L24 24l17-9.500M24 24v19\"/>"
+    },
+    {
+      "id": "physics",
+      "name": "Physics",
+      "repo": "ae-physics",
+      "version": "0.2.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/ae-physics/releases/download/v0.2.0/Physics-0.2.0.zip",
+        "size": 86262,
+        "sha256": "0bb27062b1e234e66854ac4a572319abcfdfce6342793fd566fae44504bc645e"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Drop it, bounce it, bake it.",
+      "description": "Box2D physics for flat layers. Pick layers, tune the world with sliders while the preview plays, then bake to Position and Rotation keyframes.",
+      "features": [
+        "Live preview with sliders",
+        "Reads shape layers and masks",
+        "Static, kinematic and dormant bodies",
+        "Bakes to plain keyframes, one undo"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > Physics",
+        "Select layers, refresh, then Bake"
+      ],
+      "needs": "After Effects 2020+",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "com.mickyp.physics"
+      },
+      "install": {
+        "type": "cep"
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<circle cx=\"17\" cy=\"15\" r=\"8\"/><path d=\"M5 41h38M27 41V29h12v12\"/><path d=\"M30 8c5 2 8 7 8 13\"/>"
+    },
+    {
+      "id": "pasteimage",
+      "name": "AE Paste Image",
+      "repo": "ae-paste-image",
+      "version": "2.0.1",
+      "package": {
+        "url": "https://github.com/mickeyperry/ae-paste-image/releases/download/v2.0.1/AEPasteImage-2.0.1.zip",
+        "size": 649955,
+        "sha256": "3a0489f188fa10d97ddc1e9458bb8aac20a96398bfbee0a9449c36d0edc66c6c"
+      },
+      "kind": "HOTKEY",
+      "app": "AE + Photoshop",
+      "apps": [
+        "ae",
+        "ps"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Ctrl+C anywhere. Alt+Shift+V in After Effects.",
+      "description": "Paste any image from the clipboard straight into your After Effects comp. It's saved as a PNG next to your project, imported into a Pasted bin and dropped at the current time, centred and fitted. Bonus: Shift+F7 toggles Layer Comps in Photoshop.",
+      "features": [
+        "Alt+Shift+V pastes into the active comp",
+        "Saved as PNG next to the project",
+        "One Ctrl+Z removes it",
+        "Shift+F7 toggles Layer Comps in Photoshop"
+      ],
+      "howto": [
+        "Copy an image anywhere",
+        "In After Effects press Alt+Shift+V",
+        "Allow scripts to write files in AE preferences (it asks once)"
+      ],
+      "needs": "After Effects (and optionally Photoshop)",
+      "detect": {
+        "type": "hash",
+        "installed": "%LOCALAPPDATA%\\AEPasteImage\\AEPasteImage.ahk",
+        "sha256": "291eaf5168c8e4963164c90909a5079bc3bb14ed16d5679f8ff11c984cbe1a72"
+      },
+      "install": {
+        "file": "Install.cmd"
+      },
+      "uninstall": {
+        "file": "Uninstall.cmd"
+      },
+      "glyph": "<path d=\"M12 9h24v33H12z\"/><path d=\"M18 5h12v7H18z\"/><path d=\"M17 36l6-9 5 6 3-3 4 6z\"/><circle cx=\"29\" cy=\"20\" r=\"2.5\"/>"
+    },
+    {
+      "id": "pdf-to-ae",
+      "name": "PDF to AE",
+      "repo": "pdf-to-ae",
+      "version": "1.0.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/pdf-to-ae/releases/download/v1.0.0/pdf-to-ae-1.0.0.zip",
+        "size": 18185,
+        "sha256": "39ed00a7335ef5ffc9822c72ae5b720bff39727e6dbaa5262bf0d1ae31a95702"
+      },
+      "kind": "RIGHT-CLICK",
+      "app": "After Effects",
+      "apps": [
+        "ae",
+        "win"
+      ],
+      "cat": [
+        "ae",
+        "win"
+      ],
+      "tagline": "Right-click a PDF, get an image sequence.",
+      "description": "Adds a right-click menu to PDFs in Explorer that extracts the pages as a numbered sequence After Effects imports as one footage item. PNG with real transparency, JPEG, or vector pages.",
+      "features": [
+        "300 or 600 DPI with real alpha",
+        "Vector pages that scale in AE",
+        "Never overwrites an earlier export",
+        "No Acrobat, no online converter"
+      ],
+      "howto": [
+        "Right-click a PDF in Explorer",
+        "Extract pages for After Effects",
+        "On Windows 11: Show more options first"
+      ],
+      "needs": "Setup downloads Poppler, the free PDF engine, if you don't have it",
+      "detect": {
+        "type": "hash",
+        "installed": "%LOCALAPPDATA%\\Programs\\pdf-to-ae\\src\\pdf-to-ae.ps1",
+        "sha256": "bbcb7aff97d8523f97bd9fe1ec17924a2820142f55ef5eb01cdfcb64b41fb512",
+        "userKey": "Software\\Classes\\PdfToAE.Menu"
+      },
+      "install": {
+        "file": "install.ps1",
+        "minutes": 20
+      },
+      "uninstall": {
+        "file": "src\\uninstall-context-menu.ps1"
+      },
+      "glyph": "<path d=\"M10 5h18l10 10v28H10z\"/><path d=\"M28 5v10h10M17 24h14M17 31h14\"/>"
+    },
+    {
+      "id": "mrbin",
+      "name": "Mr. Bin",
+      "repo": "premiere-bin-sorter",
+      "version": "1.0.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/premiere-bin-sorter/releases/download/v1.0.0/MrBin-1.0.0.zip",
+        "size": 171262,
+        "sha256": "fad0e1b398936017ee47d780246278a4f023e1c65e873a4ea47b53b3995b7fce"
+      },
+      "kind": "PR PANEL",
+      "app": "Premiere Pro",
+      "apps": [
+        "pr"
+      ],
+      "cat": [
+        "pr"
+      ],
+      "tagline": "Your project panel's personal butler.",
+      "description": "Sorts everything in your Premiere Pro project into bins by media type with one click. Undo puts back the exact structure you had.",
+      "features": [
+        "Video, audio, images, PSD, MOGRT and more",
+        "Full undo",
+        "Name the bins yourself",
+        "Protect bins from sorting"
+      ],
+      "howto": [
+        "Restart Premiere Pro",
+        "Window > Extensions > Mr. Bin",
+        "Press Sort"
+      ],
+      "needs": "Premiere Pro 2022+",
+      "restart": "Premiere Pro",
+      "detect": {
+        "type": "cep",
+        "folder": "com.premiere.binsorter"
+      },
+      "install": {
+        "type": "cep",
+        "source": "com.premiere.binsorter"
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M9 14h30l-3 28H12z\"/><path d=\"M5 14h38M18 14V7h12v7M19 22v12M29 22v12\"/>"
+    },
+    {
+      "id": "astral-throat",
+      "name": "Astral Throat",
+      "repo": "astral-throat",
+      "version": "0.1.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/astral-throat/releases/download/v0.1.0/AstralThroat-Setup-0.1.0.exe",
+        "size": 5238887,
+        "sha256": "33e477eaa5eb19d50d54e33207699633c46c5ab45aeca436a312538331ce8821"
+      },
+      "kind": "VST3 SYNTH",
+      "app": "Any VST3 host",
+      "apps": [
+        "vst",
+        "win"
+      ],
+      "cat": [
+        "music"
+      ],
+      "tagline": "A throat-singing oracle for your DAW.",
+      "description": "A psychedelic throat-singing vocal synth: vowels, overtones, a choir, chaos and a spiralling delay. Comes as a VST3 plugin and a standalone app.",
+      "features": [
+        "Drag on the oracle to shape the voice",
+        "Overtone singing, khoomei style",
+        "TRIP macro pushes everything at once",
+        "Standalone app with a keyboard"
+      ],
+      "howto": [
+        "Close your DAW and install",
+        "Rescan plugins",
+        "Look for Astral Throat, vendor Throat Lab"
+      ],
+      "needs": "Windows asks for admin, because VST3 plugins live in Program Files",
+      "launch": "%ProgramW6432%\\Astral Throat\\Astral Throat.exe",
+      "detect": {
+        "type": "reg",
+        "key": "{3F7A2C91-5D4E-4B8A-A6C3-9E1B0D2F7A64}_is1"
+      },
+      "install": {
+        "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+        "admin": true
+      },
+      "uninstall": {
+        "type": "reg",
+        "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART",
+        "admin": true
+      },
+      "glyph": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path d=\"M14 20c2-3 6-3 8 0M26 20c2-3 6-3 8 0M15 30c5 6 13 6 18 0-5-3-13-3-18 0z\"/>"
+    },
+    {
+      "id": "warp",
+      "name": "Warp",
+      "repo": "warp",
+      "version": "1.0.1",
+      "package": {
+        "url": "https://github.com/mickeyperry/warp/releases/download/v1.0.1/Warp.exe",
+        "size": 61952,
+        "sha256": "cd97687b5dadbab0517e082d259d06fec2ceace6907941e229c712967edcba91"
+      },
+      "kind": "BACKGROUND",
+      "app": "Google Drive",
+      "apps": [
+        "gd",
+        "win"
+      ],
+      "cat": [
+        "win"
+      ],
+      "tagline": "Drive link in, Explorer folder out.",
+      "description": "Someone sends a Google Drive link and you want the folder on G:, not a browser tab. Right-click the link, Copy link, and Warp pops up a card with the exact folder on your Google Drive drive. One click and Explorer is there (files open with the file selected). It reads Google Drive for desktop's own index on your PC, so it's instant and works offline.",
+      "features": [
+        "Folders, files, Docs and Sheets links",
+        "Shared drives and My Drive",
+        "Ctrl+Alt+G opens the copied link",
+        "Right-click on the desktop: Open Drive link"
+      ],
+      "howto": [
+        "Install, it sits in the tray",
+        "Copy any Drive link",
+        "Click Open in Explorer on the card"
+      ],
+      "needs": "Google Drive for desktop",
+      "detect": {
+        "type": "exe",
+        "installed": "%LOCALAPPDATA%\\Programs\\Warp\\Warp.exe"
+      },
+      "install": {
+        "args": "/install /quiet"
+      },
+      "uninstall": {
+        "type": "exe",
+        "path": "%LOCALAPPDATA%\\Programs\\Warp\\Warp.exe",
+        "args": "/uninstall /quiet"
+      },
+      "glyph": "<path d=\"M5 13a3 3 0 0 1 3-3h9l4 4h19a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z\"/><path d=\"M17 22l6 5-6 5M25 22l6 5-6 5\"/>"
+    },
+    {
+      "id": "hebrew-fix",
+      "name": "HebrewFix",
+      "repo": "hebrew-fix",
+      "version": "1.0.2",
+      "package": {
+        "url": "https://github.com/mickeyperry/hebrew-fix/releases/download/v1.0.2/HebrewFix-Setup.exe",
+        "size": 2576590,
+        "sha256": "7de8b42eabb4badb49250514a355e83b43cf0cc5a76e5c11605d4458115cfd60"
+      },
+      "kind": "WINDOWS APP",
+      "app": "Windows",
+      "apps": [
+        "win"
+      ],
+      "cat": [
+        "win"
+      ],
+      "tagline": "Typed akuo? You meant שלום.",
+      "description": "Fixes text typed in the wrong keyboard layout, English to Hebrew and back. Select the text, then right-click or press a hotkey.",
+      "features": [
+        "Knows which way to convert",
+        "Switches your keyboard language too",
+        "Keeps what you had copied",
+        "Works in browsers, Office and most apps"
+      ],
+      "howto": [
+        "Select the wrong text",
+        "Press Pause, or right-click and Fix layout",
+        "Nothing selected? It fixes the last word"
+      ],
+      "launch": "%LOCALAPPDATA%\\Programs\\HebrewFix\\HebrewFix.exe",
+      "detect": {
+        "type": "reg",
+        "key": "{6E0B6F1A-4C2D-4B7E-9A51-2F1D3C8E7A10}_is1"
+      },
+      "install": {
+        "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+      },
+      "uninstall": {
+        "type": "reg",
+        "args": "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART"
+      },
+      "glyph": "<rect x=\"4\" y=\"12\" width=\"40\" height=\"25\" rx=\"3\"/><path d=\"M11 20h2M19 20h2M27 20h2M35 20h2M15 30h18\"/>"
+    },
+    {
+      "id": "ae-mcp",
+      "name": "AE MCP Watcher",
+      "repo": "ae-mcp-watcher",
+      "version": "1.1.0",
+      "package": {
+        "url": "https://github.com/mickeyperry/ae-mcp-watcher/releases/download/v1.1.0/ae-mcp-watcher-1.1.0.zxp",
+        "size": 8738,
+        "sha256": "d440e0c503c4dedc89c106053baf3f0dad332d5eecb60c07d2e9970a10f1d1df"
+      },
+      "kind": "AE PANEL",
+      "app": "After Effects",
+      "apps": [
+        "ae"
+      ],
+      "cat": [
+        "ae"
+      ],
+      "tagline": "Let an AI agent drive After Effects.",
+      "description": "A small bridge for developers. An MCP server or any local tool can run ExtendScript in After Effects through files in your temp folder: no open ports, no network.",
+      "features": [
+        "Starts with After Effects",
+        "Restarts itself when it stalls",
+        "No ports, no network",
+        "Comes with a Node reference client"
+      ],
+      "howto": [
+        "Restart After Effects",
+        "Window > Extensions > AE MCP shows the status",
+        "Point your MCP server at the bridge"
+      ],
+      "needs": "After Effects 2020+. For developers: it runs scripts that local tools give it",
+      "restart": "After Effects",
+      "detect": {
+        "type": "cep",
+        "folder": "com.ae-mcp.watcher"
+      },
+      "install": {
+        "type": "cep"
+      },
+      "uninstall": {
+        "type": "cep"
+      },
+      "glyph": "<path d=\"M16 8v9M32 8v9M10 17h28v8a14 14 0 0 1-28 0zM24 39v6\"/>"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+/* ===== Tool demos: 640x360 looping "screen recordings" drawn in HTML/CSS. Always dark, accent follows the theme. ===== */
+.scene { --T: 8s; --s-bg: #0f1013; --s-win: #191a1f; --s-bar: #22232a; --s-line: #2e3038; --s-ink: #e9e9ef; --s-ink2: #9a9cab;
+  position: absolute; left: 0; top: 0; width: 640px; height: 360px; overflow: hidden; transform-origin: 0 0; background: var(--s-bg); font-family: var(--body); color: var(--s-ink); }
+.scene * { animation-duration: var(--T); animation-iteration-count: infinite; animation-timing-function: var(--ease); animation-fill-mode: both; }
+.scene .grid-bg { position: absolute; inset: 0; background: linear-gradient(var(--s-line) 1px, transparent 1px) 0 0 / 100% 32px, linear-gradient(90deg, var(--s-line) 1px, transparent 1px) 0 0 / 32px 100%; opacity: .35; }
+.paused .scene * { animation-play-state: paused; }
+
+/* generic window */
+.win { position: absolute; background: var(--s-win); border: 1px solid var(--s-line); border-radius: 6px; overflow: hidden; box-shadow: 0 18px 40px -16px #000; }
+.win > .wt { height: 24px; background: var(--s-bar); display: flex; align-items: center; gap: 6px; padding: 0 9px; font-family: var(--mono); font-size: 10px; color: var(--s-ink2); }
+.win > .wt i { width: 7px; height: 7px; border-radius: 50%; background: #3a3c46; }
+.chip { position: absolute; display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 4px; background: #262833; border: 1px solid #3a3d4b; font-family: var(--mono); font-size: 10.5px; color: var(--s-ink); white-space: nowrap; }
+.chip b { width: 10px; height: 12px; background: var(--acc); border-radius: 2px; }
+.key { position: absolute; display: flex; gap: 6px; opacity: 0; }
+.key span { padding: 6px 10px; border-radius: 6px; background: #f1f1f5; color: #15151a; font-family: var(--mono); font-weight: 700; font-size: 13px; box-shadow: 0 4px 0 #9b9ba8; }
+.cursor { position: absolute; width: 18px; height: 22px; z-index: 5; }
+.cursor::before { content: ""; position: absolute; inset: 0; background: #fff; clip-path: polygon(0 0, 0 78%, 24% 60%, 42% 100%, 56% 94%, 40% 56%, 72% 56%); filter: drop-shadow(0 2px 3px #000); }
+
+/* captions */
+.caps { position: absolute; left: 0; right: 0; bottom: 0; height: 54px; background: linear-gradient(to top, rgba(0,0,0,.85), transparent); }
+.caps div { position: absolute; left: 20px; bottom: 14px; display: flex; align-items: center; gap: 10px; font-family: var(--disp); font-weight: 700; font-size: 17px; letter-spacing: .5px; opacity: 0; }
+.caps div b { font-family: var(--mono); font-size: 11px; color: var(--on-acc); background: var(--acc); padding: 2px 6px; }
+.caps .c1 { animation-name: cap1; } .caps .c2 { animation-name: cap2; } .caps .c3 { animation-name: cap3; }
+@keyframes cap1 { 0% { opacity: 0; transform: translateY(8px); } 3%, 30% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; } }
+@keyframes cap2 { 0%, 33% { opacity: 0; transform: translateY(8px); } 36%, 63% { opacity: 1; transform: none; } 66%, 100% { opacity: 0; } }
+@keyframes cap3 { 0%, 66% { opacity: 0; transform: translateY(8px); } 69%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.progress { position: absolute; left: 0; bottom: 0; height: 2px; background: var(--acc); animation-name: prog !important; animation-timing-function: linear !important; }
+@keyframes prog { from { width: 0; } to { width: 100%; } }
+
+/* ---------- Piece Maker: PSD layers peel off into an AE timeline ---------- */
+.pm .psd { left: 36px; top: 44px; width: 236px; height: 236px; }
+.pm .ae { left: 360px; top: 44px; width: 248px; height: 236px; }
+.pm .row { position: absolute; left: 10px; right: 10px; height: 34px; display: flex; align-items: center; gap: 10px; padding-left: 44px; font-family: var(--mono); font-size: 10.5px; color: var(--s-ink2); border-bottom: 1px solid var(--s-line); opacity: 0; animation-name: pm-row; }
+.pm .row u { flex: 1; height: 8px; margin-right: 8px; border-radius: 2px; text-decoration: none; background: color-mix(in srgb, var(--acc) 55%, #333); transform-origin: left; animation: inherit; animation-name: pm-bar; }
+@keyframes pm-row { 0%, 38% { opacity: 0; transform: translateX(10px); } 44%, 93% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes pm-bar { 0%, 44% { transform: scaleX(0); } 58%, 100% { transform: scaleX(1); } }
+.pm .ly { position: absolute; transform-origin: 0 0; animation-name: pm-fly; border-radius: 4px; }
+@keyframes pm-fly { 0%, 22% { transform: none; opacity: 1; } 30% { transform: translate(calc(var(--dx) * .2), -14px) scale(calc(1 - (1 - var(--s)) * .2)) rotate(-4deg); } 46%, 93% { transform: translate(var(--dx), var(--dy)) scale(var(--s)); opacity: 1; } 99%, 100% { transform: translate(var(--dx), var(--dy)) scale(var(--s)); opacity: 0; } }
+.pm .l1 { left: 48px; top: 80px; width: 212px; height: 188px; background: linear-gradient(160deg, #3b2a6b, #1d1838); }
+.pm .l2 { left: 78px; top: 104px; width: 152px; height: 134px; background: #f1efe9; }
+.pm .l3 { left: 96px; top: 120px; width: 116px; height: 22px; background: #2a2738; }
+.pm .l4 { left: 108px; top: 196px; width: 92px; height: 28px; background: var(--acc); border-radius: 14px; }
+.pm .scan-psd { position: absolute; left: 48px; top: 80px; width: 212px; height: 3px; background: var(--acc); box-shadow: 0 0 14px var(--acc); opacity: 0; animation-name: pm-scan; }
+@keyframes pm-scan { 0%, 4% { opacity: 0; transform: translateY(0); } 6% { opacity: 1; } 20% { opacity: 1; transform: translateY(186px); } 22%, 100% { opacity: 0; transform: translateY(186px); } }
+
+/* ---------- Paste Image: Ctrl+C an image, Alt+Shift+V lands it in the comp ---------- */
+.pi .web { left: 30px; top: 48px; width: 220px; height: 176px; }
+.pi .img, .pi .ghost { position: absolute; width: 180px; height: 112px; border-radius: 4px; background: radial-gradient(circle at 70% 35%, #ffd36b 0 14px, transparent 15px), linear-gradient(160deg, #5d4bd1, #e0628f 70%, #ffb36b); }
+.pi .img::after, .pi .ghost::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: #241b45; clip-path: polygon(0 100%, 0 60%, 22% 20%, 40% 62%, 60% 10%, 82% 55%, 100% 30%, 100% 100%); }
+.pi .img { left: 50px; top: 90px; animation-name: pi-copy; }
+@keyframes pi-copy { 0%, 10% { outline: 0 solid transparent; } 12%, 24% { outline: 3px solid var(--acc); outline-offset: 3px; } 28%, 100% { outline: 0 solid transparent; } }
+.pi .k1 { left: 72px; top: 236px; animation-name: pi-key1; }
+.pi .k2 { left: 380px; top: 280px; animation-name: pi-key2; }
+@keyframes pi-key1 { 0%, 8% { opacity: 0; transform: translateY(8px); } 11%, 27% { opacity: 1; transform: none; } 15% { transform: translateY(3px); } 31%, 100% { opacity: 0; } }
+@keyframes pi-key2 { 0%, 36% { opacity: 0; transform: translateY(8px); } 39%, 60% { opacity: 1; transform: none; } 43% { transform: translateY(3px); } 64%, 100% { opacity: 0; } }
+.pi .ae { left: 300px; top: 30px; width: 310px; height: 232px; }
+.pi .view { position: absolute; left: 12px; top: 36px; right: 12px; height: 130px; background: repeating-conic-gradient(#202128 0 25%, #1a1b21 0 50%) 0 0 / 16px 16px; border: 1px solid var(--s-line); }
+.pi .ghost { left: 50px; top: 90px; opacity: 0; animation-name: pi-paste; z-index: 3; }
+@keyframes pi-paste { 0%, 43% { opacity: 0; transform: none; } 45% { opacity: .9; } 56%, 94% { opacity: 1; transform: translate(343px, -14px) scale(.98); } 100% { opacity: 0; transform: translate(343px, -14px) scale(.98); } }
+.pi .lrow { position: absolute; left: 12px; right: 12px; top: 180px; height: 26px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: color-mix(in srgb, var(--acc) 18%, #22232a); border: 1px solid color-mix(in srgb, var(--acc) 50%, transparent); font-family: var(--mono); font-size: 10.5px; opacity: 0; animation-name: pi-row; }
+@keyframes pi-row { 0%, 56% { opacity: 0; transform: translateY(6px); } 60%, 94% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* ---------- inspector stage + theater ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line-2); background: #0f1013; cursor: pointer; }
+.stage .watch { position: absolute; right: 10px; top: 10px; z-index: 6; display: flex; align-items: center; gap: 6px; padding: 5px 10px; background: rgba(0,0,0,.6); color: #fff; font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px; border: 1px solid rgba(255,255,255,.2); transition: background .2s, color .2s; }
+.stage:hover .watch { background: var(--acc); color: var(--on-acc); border-color: transparent; }
+.theater { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: color-mix(in srgb, var(--ground) 88%, transparent); backdrop-filter: blur(6px); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.theater.on { opacity: 1; pointer-events: auto; }
+.theater .frame { position: relative; border: 1px solid var(--line-3); box-shadow: 0 40px 80px -20px #000; transform: scale(.96); transition: transform .35s var(--spring); }
+.theater.on .frame { transform: none; }
+.theater .head { position: absolute; left: 0; right: 0; bottom: 100%; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 12px; }
+.theater .head h3 { font-family: var(--disp); font-size: 26px; letter-spacing: .5px; }
+.theater .head span { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; color: var(--acc); }
+.theater .tclose { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-2); color: var(--ink-2); }
+.theater .tclose:hover { color: var(--ink); border-color: var(--ink-4); }
+.theater .tclose svg { width: 14px; height: 14px; stroke-width: 1.8; }
+
+/* ---------- Warp: copy a Drive link, land in the folder ---------- */
+.wp .chat { left: 30px; top: 30px; width: 360px; height: 150px; }
+.wp .msg { position: absolute; left: 16px; top: 44px; right: 16px; font-size: 12px; color: var(--s-ink); display: flex; flex-direction: column; gap: 4px; }
+.wp .msg b { font-family: var(--disp); font-size: 13px; }
+.wp .msg span { color: var(--s-ink2); }
+.wp .msg u { color: #5aa9ff; text-decoration-color: #5aa9ff88; font-family: var(--mono); font-size: 11px; animation-name: wp-link; }
+@keyframes wp-link { 0%, 8% { background: transparent; } 12%, 30% { background: #5aa9ff26; } 34%, 100% { background: transparent; } }
+.wp .ctx { position: absolute; left: 236px; top: 128px; width: 130px; padding: 4px; border-radius: 6px; background: #2a2b33; box-shadow: 0 14px 30px -8px #000; display: flex; flex-direction: column; font-size: 11px; color: #e6e6ee; z-index: 4; opacity: 0; animation-name: wp-ctx; }
+.wp .ctx i { font-style: normal; padding: 5px 8px; border-radius: 4px; }
+.wp .ctx .hl { animation-name: wp-hl; }
+@keyframes wp-ctx { 0%, 13% { opacity: 0; transform: scale(.9); } 15%, 27% { opacity: 1; transform: scale(1); } 29%, 100% { opacity: 0; } }
+@keyframes wp-hl { 0%, 20% { background: transparent; } 22%, 100% { background: var(--acc); color: var(--on-acc); } }
+.wp .card { position: absolute; right: 22px; top: 196px; width: 300px; height: 92px; border-radius: 10px; background: #18181e; border: 1px solid #3c3c48; box-shadow: 0 18px 40px -10px #000; overflow: hidden; z-index: 3; opacity: 0; animation-name: wp-card; }
+.wp .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(#7d6eff, #3cc8ff); }
+.wp .card .ci { position: absolute; left: 14px; top: 12px; width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #7d5fff, #28cdff); }
+.wp .card b { position: absolute; left: 46px; top: 10px; font-size: 12px; color: #f0f0f5; }
+.wp .card span { position: absolute; left: 46px; top: 30px; font-family: var(--mono); font-size: 9.5px; color: #9698a5; }
+.wp .card u { position: absolute; left: 46px; top: 54px; padding: 6px 14px; border-radius: 7px; text-decoration: none; font-size: 11px; font-weight: 600; color: #fff; background: linear-gradient(90deg, #7d6eff, #3cc8ff); animation-name: wp-btn; }
+@keyframes wp-card { 0%, 30% { opacity: 0; transform: translateY(18px); } 34%, 58% { opacity: 1; transform: translateY(0); } 62%, 100% { opacity: 0; transform: translateY(0); } }
+@keyframes wp-btn { 0%, 53% { filter: none; transform: scale(1); } 55% { filter: brightness(1.3); transform: scale(.94); } 58%, 100% { filter: none; transform: scale(1); } }
+.wp .exp { left: 150px; top: 58px; width: 440px; height: 230px; z-index: 2; opacity: 0; animation-name: wp-exp; }
+.wp .crumbs { position: absolute; left: 12px; right: 12px; top: 38px; padding: 5px 8px; border-radius: 4px; background: #00000033; font-family: var(--mono); font-size: 10px; color: var(--s-ink2); white-space: nowrap; overflow: hidden; }
+.wp .file { position: absolute; left: 16px; display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--s-ink); opacity: 0; animation-name: wp-file; }
+.wp .file i { width: 16px; height: 13px; border-radius: 2px; background: #f2c14e; }
+.wp .file i.ps { background: #31a8ff; height: 16px; width: 13px; }
+@keyframes wp-exp { 0%, 58% { opacity: 0; transform: scale(.92); } 63%, 94% { opacity: 1; transform: scale(1); } 98%, 100% { opacity: 0; } }
+@keyframes wp-file { 0%, 63% { opacity: 0; transform: translateX(-8px); } 68%, 94% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; } }
+.wp .cursor { left: 200px; top: 300px; animation-name: wp-cur; }
+@keyframes wp-cur { 0% { left: 200px; top: 300px; } 10%, 14% { left: 150px; top: 118px; } 20%, 26% { left: 270px; top: 156px; } 34% { left: 420px; top: 300px; } 44%, 56% { left: 380px; top: 258px; } 70%, 100% { left: 560px; top: 330px; } }
+
+/* ---------- RenderGever: hotkey, render in the background, keep animating ---------- */
+.rg .ae { left: 30px; top: 22px; width: 580px; height: 276px; }
+.rg .comp { position: absolute; left: 20px; top: 38px; width: 250px; height: 140px; border-radius: 4px; background: #0b0c0f; overflow: hidden; }
+.rg .comp i { position: absolute; left: 95px; top: 40px; width: 60px; height: 60px; border-radius: 14px; background: var(--acc); animation-name: rg-box; animation-timing-function: ease-in-out; }
+.rg .ly { position: absolute; left: 20px; right: 20px; height: 15px; border-radius: 3px; background: #22232a; }
+.rg .ly b { position: absolute; top: 0; height: 15px; border-radius: 3px; background: #4d5573; }
+.rg .ph { position: absolute; top: 190px; height: 82px; width: 2px; background: var(--acc); animation-name: rg-ph; animation-timing-function: linear; }
+.rg .keys { position: absolute; left: 0; right: 0; top: 126px; display: flex; justify-content: center; gap: 10px; opacity: 0; animation-name: rg-keys; z-index: 4; }
+.rg kbd { padding: 12px 18px; border-radius: 9px; background: #f1f1f5; color: #15151a; font-family: var(--mono); font-weight: 700; font-size: 18px; box-shadow: 0 5px 0 #9b9ba8, 0 18px 34px #000; }
+.rg .prog { position: absolute; right: 14px; top: 162px; width: 302px; height: 138px; border-radius: 10px; background: #1b1b1f; border: 1px solid #3e3e48; box-shadow: 0 18px 40px -8px #000; opacity: 0; animation-name: rg-prog; z-index: 3; }
+.rg .prog > * { position: absolute; left: 16px; white-space: nowrap; }
+.rg .prog em { top: 10px; font-style: normal; font-weight: 600; font-size: 10.5px; color: #ffb23e; }
+.rg .prog b { top: 27px; font-size: 14px; color: #f2f2f5; }
+.rg .prog span { top: 48px; font-size: 11px; color: #a0a0ac; }
+.rg .s1 { animation-name: rg-s1; } .rg .s2 { animation-name: rg-s2; }
+.rg .track { right: 16px; top: 74px; height: 7px; border-radius: 7px; background: #28282e; overflow: hidden; }
+.rg .track i { display: block; height: 100%; border-radius: 7px; background: linear-gradient(90deg, #ff6a3d, #ffb23e); animation-name: rg-bar; animation-timing-function: linear; }
+.rg .prog u { bottom: 14px; padding: 6px 14px; border-radius: 6px; background: #28282e; text-decoration: none; font-size: 11px; font-weight: 600; color: #f2f2f5; animation-name: rg-btn; }
+@keyframes rg-box { 0% { transform: translateX(-70px) rotate(0); } 50% { transform: translateX(70px) rotate(180deg); } 100% { transform: translateX(-70px) rotate(360deg); } }
+@keyframes rg-ph { 0% { left: 24px; } 100% { left: 540px; } }
+@keyframes rg-keys { 0%, 6% { opacity: 0; transform: translateY(10px); } 10%, 18% { opacity: 1; transform: none; } 21% { opacity: 1; transform: translateY(5px); } 27%, 100% { opacity: 0; transform: none; } }
+@keyframes rg-prog { 0%, 27% { opacity: 0; transform: translateY(18px); } 32%, 96% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
+@keyframes rg-bar { 0%, 32% { width: 0; } 68%, 100% { width: 100%; } }
+@keyframes rg-s1 { 0%, 68% { opacity: 1; } 69%, 100% { opacity: 0; } }
+@keyframes rg-s2 { 0%, 68% { opacity: 0; } 69%, 100% { opacity: 1; } }
+@keyframes rg-btn { 0%, 74% { background: #28282e; color: #f2f2f5; } 80%, 100% { background: #ffb23e; color: #261400; } }
+
+/* ---------- title card: tools without their own scene ---------- */
+.cd .ring, .cd .gl { position: absolute; left: 320px; top: 128px; }
+.cd .ring { width: 190px; height: 190px; margin: -95px; border: 1px dashed color-mix(in srgb, var(--acc) 55%, transparent); border-radius: 50%; animation-name: cd-spin; animation-timing-function: linear; }
+.cd .r2 { width: 240px; height: 240px; margin: -120px; border-style: solid; border-color: var(--s-line); animation-name: cd-pulse; }
+.cd .gl { width: 104px; height: 104px; margin: -52px; color: var(--acc); animation-name: cd-pulse; }
+.cd .gl svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; }
+.cd .nm { position: absolute; left: 0; right: 0; top: 238px; text-align: center; font-family: var(--disp); font-weight: 700; font-size: 30px; color: var(--s-ink); animation: none; }
+@keyframes cd-spin { to { transform: rotate(360deg); } }
+@keyframes cd-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }

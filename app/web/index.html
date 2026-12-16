@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loadout</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="demos.css">
+</head>
+<body>
+  <!-- resize edges for the borderless window -->
+  <div class="edge e-t" data-edge="12"></div><div class="edge e-b" data-edge="15"></div>
+  <div class="edge e-l" data-edge="10"></div><div class="edge e-r" data-edge="11"></div>
+  <div class="edge e-tl" data-edge="13"></div><div class="edge e-tr" data-edge="14"></div>
+  <div class="edge e-bl" data-edge="16"></div><div class="edge e-br" data-edge="17"></div>
+
+  <header class="bar">
+    <div class="brand drag">
+      <svg class="logo" viewBox="0 0 26 26" aria-hidden="true"><path d="M2 8V2h6M18 2h6v6M24 18v6h-6M8 24H2v-6"/><rect x="8" y="8" width="10" height="10"/></svg>
+      <span class="word">LOADOUT</span>
+      <span class="tagbox" id="ver">MICKEY PERRY · TOOLS</span>
+    </div>
+    <div class="drag fill"></div>
+    <div class="themes" id="themes" role="radiogroup" aria-label="Theme">
+      <span class="tlabel">THEME</span>
+      <button data-theme-pick="acid" aria-label="Acid theme" style="--sw:#d4ff3a;--sg:#0d0e0b"></button>
+      <button data-theme-pick="ember" aria-label="Ember theme" style="--sw:#ff6b2c;--sg:#0f0b09"></button>
+      <button data-theme-pick="ice" aria-label="Ice theme" style="--sw:#5ee7ff;--sg:#080c10"></button>
+      <button data-theme-pick="synth" aria-label="Synth theme" style="--sw:#ff4fd8;--sg:#0d0912"></button>
+      <button data-theme-pick="bone" aria-label="Bone (light) theme" style="--sw:#ff4d00;--sg:#ebe9e1"></button>
+    </div>
+    <div class="op drag"><span class="live"></span><span>OPERATOR: <b id="user">—</b></span></div>
+    <div class="winbtns">
+      <button data-win="min" aria-label="Minimize"><svg viewBox="0 0 12 12"><path d="M2 6h8"/></svg></button>
+      <button data-win="max" aria-label="Maximize"><svg viewBox="0 0 12 12"><path d="M2.5 2.5h7v7h-7z"/></svg></button>
+      <button data-win="close" class="close" aria-label="Close"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main" id="main">
+      <div class="kicker">// SELECT YOUR GEAR</div>
+      <h1 class="title"><span class="ln">Gear up.</span><span class="ln acc">Ship faster.</span></h1>
+      <p class="lede">Tools for After Effects, Premiere, music and Windows by Mickey Perry. Every one comes straight from GitHub and is checked before it runs.</p>
+
+      <div class="hud">
+        <div class="stat">
+          <div class="lbl">EQUIPPED</div>
+          <div class="row"><span class="num"><span id="eqN">0</span><span class="dim">/<span id="eqT">0</span></span></span><div class="meter" id="meter"></div></div>
+        </div>
+        <div class="stat"><div class="lbl">UPDATES</div><div class="num amber" id="upN">0</div></div>
+        <div class="hud-actions">
+          <button class="btn ghost" id="pin"><span id="pinText">PIN TO START</span></button>
+          <button class="btn lime cut" id="equipAll"><span class="fillbar"></span><span class="t" id="equipAllText">UPDATE ALL ▸</span></button>
+        </div>
+      </div>
+
+      <div class="filter-bar"><div class="filters" id="filters" role="radiogroup" aria-label="Show tools for"></div><button id="toFolders">My Folders ↓</button></div>
+      <section class="grid" id="grid"></section>
+      <section class="lib" id="lib">
+        <div class="lib-head">
+          <div><h2>My Folders</h2>
+            <p>Add a folder with your own plug-ins, scripts or presets. Loadout lists what's in it and installs each one where it belongs.</p></div>
+          <div class="lib-tools"><div class="lib-vers" id="libVers" role="radiogroup" aria-label="After Effects version"></div>
+            <button class="btn lime" data-lib="add">ADD FOLDER</button></div>
+        </div>
+        <div id="libRows"></div>
+      </section>
+      <footer class="foot">Installs for your Windows account · admin only where Windows requires it · no tracking</footer>
+    </main>
+
+    <aside class="inspect" id="inspect"></aside>
+  </div>
+
+  <div class="theater" id="theater" aria-hidden="true">
+    <button class="tclose" id="tclose" aria-label="Close demo"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    <div class="frame" id="tframe"><div class="head"><h3 id="ttitle"></h3><span>▶ SEE IT IN ACTION · CLICK TO PAUSE</span></div></div>
+  </div>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <div class="sheet-box" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <h3 id="sheetTitle">What's in this folder?</h3>
+      <p id="sheetPath"></p>
+      <button class="choice" data-kind="ae"><b>After Effects files</b><span>Plug-ins, scripts, panels and presets. Loadout sorts them into the right After Effects folders.</span></button>
+      <button class="choice" data-kind="copy"><b>Something else</b><span>Any files, for any program. Next you pick the folder they should go to.</span></button>
+      <button class="btn ghost" data-kind="cancel">CANCEL</button>
+    </div>
+  </div>
+  <div class="toasts" id="toasts"></div>
+  <script src="demos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
